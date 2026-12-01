@@ -1,0 +1,14 @@
+# Never publish your login, your queue or the downloaded backups
+credentials.txt
+queue.txt
+output/
+
+# Logs and temporary files
+log.txt
+log-old.txt
+aria2-log.txt
+aria2-list.txt
+failed.txt
+*.part
+*.aria2
+__pycache__/
