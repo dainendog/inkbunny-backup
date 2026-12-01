@@ -1,0 +1,35 @@
+# OPTIONS
+# You usually don't need to change anything here.
+# Only change what comes after the = sign. Lines starting with # are just notes.
+
+# Download the pictures and other files too?
+#   yes = everything (pictures, documents, videos...)
+#   no  = only the texts and details (fast, uses almost no space)
+download_files = yes
+
+# Look again at submissions you already have?
+#   no  = only NEW submissions are added. Nothing already saved is touched. (fast)
+#   yes = descriptions and details are read again and their text files rewritten,
+#         and files the author added later are downloaded.
+#   Files already on your computer are never downloaded again either way.
+update_saved = no
+
+# Also save the custom thumbnail, when the author uploaded one?
+custom_thumbnails = yes
+
+# Make a "Gallery.html" page for each user, to browse the backup in your browser?
+make_gallery = yes
+
+# ---- Advanced: only change these if you know why ----
+
+# How many files are downloaded at the same time. Lower it (for example to 8)
+# if downloads keep failing.
+downloads_at_once = 20
+
+# yes = keep Inkbunny's formatting codes like [b] and [url=...] in the saved text,
+#       exactly as on the site.
+# no  = turn them into plain text.
+keep_bbcode = yes
+
+# yes = use the fast downloader (aria2). no = use the simple one.
+fast_downloads = yes

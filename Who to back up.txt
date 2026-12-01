@@ -1,0 +1,20 @@
+WHO TO BACK UP
+==============
+
+Write the Inkbunny usernames you want to back up, one per line, under the line below.
+It can be you, or anyone else.
+
+  - A profile link works too, for example:  https://inkbunny.net/someone
+  - Upper and lower case don't matter.
+  - To skip someone for now without deleting the name, put a # in front of it:
+        # someone
+    A name with # in front is also never added back by "2 - Add everyone I follow.bat".
+  - "2 - Add everyone I follow.bat" adds the people you follow to the end of this list.
+
+Example (this one is just to look at, it is not used because it is above the line):
+    some_artist
+    https://inkbunny.net/another_artist
+    # someone_i_skip_for_now
+
+======= WRITE THE USERNAMES BELOW THIS LINE =======
+

@@ -1,14 +1,17 @@
-# Never publish your login, your queue or the downloaded backups
+# Personal files: never upload these
+Login.txt
 credentials.txt
 queue.txt
+queue (old, already converted).txt
+Backups/
 output/
 
 # Logs and temporary files
+Log.txt
+Log (old).txt
 log.txt
-log-old.txt
-aria2-log.txt
+app/aria2-log.txt
 aria2-list.txt
-failed.txt
 *.part
 *.aria2
 __pycache__/

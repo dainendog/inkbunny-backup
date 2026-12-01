@@ -1,0 +1,54 @@
+IB-Backup: save Inkbunny submissions on your computer
+=====================================================
+
+WHAT IT DOES
+  - Saves every submission of the people you choose (you, or anyone else) on your
+    computer: the pictures and other files in original quality, the description,
+    the story text, the tags and the details.
+  - One folder per person, and inside it one folder per submission.
+  - Makes a "Gallery" page for each person, so you can browse the backup in your
+    browser, even without internet. Each person's folder also has a
+    "Last backup.txt" saying when the last backup was made.
+  - It only READS from Inkbunny. It never changes anything on the site.
+  - It never deletes or overwrites what is already saved. Running it again only adds
+    what is new, and continues where it stopped if something went wrong.
+  - This is an unofficial tool, not made by or affiliated with Inkbunny.
+
+
+BEFORE THE FIRST USE (only once)
+  1. On Inkbunny, turn on "Enable API Access":
+         https://inkbunny.net/account.php#misc
+  2. Open "Login.txt" and write your Inkbunny username and password.
+     Don't see "Login.txt"? Double-click "1 - Back up.bat" once and it will be
+     created for you.
+  3. If your account hides Mature or Adult submissions, those will not be saved.
+     Turn those ratings on in your Inkbunny settings first if you want them.
+
+
+EVERY TIME
+
+  Step 1. Say who to back up. Open "Who to back up.txt" and write the usernames,
+          one per line, under the line. Or double-click
+          "2 - Add everyone I follow.bat" and it fills the list for you.
+
+  Step 2. Double-click "1 - Back up.bat" and wait. It shows how far it got.
+          You can close the window at any time: next time it continues from there.
+
+  Step 3. Double-click "3 - Open my backups.bat" to see what was saved.
+          Open "Gallery - everyone.html" there to browse it in your browser.
+
+
+TIPS
+  - Backing up many people can take a lot of disk space and time. The first time,
+    try with one or two names.
+  - "Options.txt" lets you save only the texts (no pictures), or look again at
+    submissions you already have. You usually don't need to change anything there.
+  - If some files fail, just run "1 - Back up.bat" again later. It only retries
+    what is missing.
+  - Something went wrong? Send the file "Log.txt" to whoever gave you this tool.
+    It does not contain your password.
+  - The first time, the tool may offer to install a small free program called "uv".
+    It is needed to run the tool. Say yes (Y).
+  - The "app" folder is the program itself. You don't need to open it.
+  - Please respect the authors: these backups are for your personal use. Don't share
+    other people's work without their permission.
