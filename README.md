@@ -11,6 +11,8 @@ It was made for people who never used a terminal: you write the usernames in a t
 - Makes a **Gallery page** for each person, with their avatar, the date of the last backup, pictures, titles and a search box, to browse it all in your browser, even without internet.
 - Works from a **list**: write as many usernames as you want in one text file and the tool goes through them one after another.
 - Can **add everybody you follow** to that list with one double-click.
+- **Brings your older backups together.** Files saved before with IBDownloader2, gallery-dl or a similar program are moved into the right submission folders instead of being downloaded again.
+- **Keeps up with artists who changed their username,** and keeps your backup of artists who deleted their account, so everything of one artist stays in one place.
 - Downloads many files at once (with [aria2](https://aria2.github.io/), installed for you), which is very fast, even with lots of small files.
 - **Only reads from Inkbunny.** It never changes anything on the site.
 - **Never downloads or rewrites what you already have.** You can close it at any time and run it again to continue, or run it weeks later to pick up only the new submissions.
@@ -94,7 +96,7 @@ Run it again whenever you want to pick up new submissions.
 
 ### 3. Look at what you saved
 
-Double-click **`3 - Open my backups.bat`**, then open **`Gallery - everyone.html`**, or the **`Gallery.html`** inside a person's folder. Click a picture to see it in a viewer. When a submission has several pictures (a comic, a series), the viewer shows all of them: use the arrows, the arrow keys, or click the picture to go to the next one, and **Esc** to close. **Folder** shows everything saved for that submission, and **Inkbunny** opens it on the site.
+Double-click **`3 - Open my backups.bat`**, then open **`Gallery - everyone.html`**, or the **`Gallery.html`** inside a person's folder. Click a picture to see it in a viewer. When a submission has several pictures (a comic, a series), the viewer shows all of them: use the arrows, the arrow keys, or click the picture to go to the next one, and **Esc** to close. Videos show their first frame in the gallery and play in the viewer; other files (Flash, audio, PDF...) show an icon of their type. **Folder** shows everything saved for that submission, and **Inkbunny** opens it on the site.
 
 ## 📂 What you get
 
@@ -130,6 +132,38 @@ All in **`Options.txt`**:
 
 **From a terminal**, in the main folder, you can also back up one person without touching the list: `uv run app/IB-Backup.py backup username`. And `uv run app/IB-Backup.py gallery` rebuilds the gallery pages.
 
+## 📦 Already have a backup made with another program?
+
+If you backed someone up before with **IBDownloader2**, **gallery-dl** or a similar program, you don't need to download everything again:
+
+1. Put (or copy) that person's folder inside **`Backups`**, named exactly like their Inkbunny username, for example `Backups\some_artist`. The files can stay loose in it, as the other program left them.
+2. Write the username in **`Who to back up.txt`**, as usual.
+3. Double-click **`1 - Back up.bat`**.
+
+Each file that matches a submission is **moved** into that submission's folder instead of being downloaded again. A file is only used when its content is exactly the same as on Inkbunny (checked with the MD5 checksum the site provides), so it works even if the other program saved it with a different name, and a different file that happens to have the same name is never used.
+
+After the backup, the files that are left:
+
+- **Exact copies** of a file that is already saved are removed (the same file is kept in its submission folder).
+- **Everything else** goes to the folder **`0 - Not found on Inkbunny`**. These files match no submission on Inkbunny today: the post may have been deleted, or it is hidden by your account's rating settings. The gallery shows them in a card of their own, with a page to browse them. That page shows only pictures and videos at first; click **All files** to see everything else (texts, data files from the other program, and so on). If the post shows up again later, the next backup moves the file back to its submission.
+
+## 🏷️ Artists who changed their username
+
+Inkbunny lets people change their username, but every account keeps the same user number, and the tool uses it to know who is who. When someone in your list changed their name:
+
+- The list is updated to the new name by itself.
+- Everything of that artist is kept together in **one folder, named after their current username**. An older folder under the old name (made by this tool or by another program) is moved into it, and nothing is overwritten or lost: an identical file is not kept twice, and a different file with the same name gets ` (2)` at the end.
+- If both the old and the new name are in the list, the artist is backed up only once.
+- Sometimes Inkbunny can't tell for sure who used an old name. Then the tool asks you to check: open the link it shows to see the new name, and write both names in the list with a `>` between them, like `OldName > NewName`. The backup is made under the new name, and the folder with the old name is joined to it.
+
+## 🐾 Artists who deleted their account
+
+Your backup is never thrown away because an artist left Inkbunny. When a name in your list can't be found anymore:
+
+- The folder you already have is kept, and it still shows in the galleries, marked **Account not found on Inkbunny** (or **No submissions visible to your account**, when the account exists but everything is hidden by your rating settings).
+- A folder made by another program is tidied the same way: its files go to `0 - Not found on Inkbunny`, and a gallery page is made for it, so you can browse it like any other backup.
+- `Last backup.txt` keeps the date of the last real backup, plus the date it was checked.
+
 ## 🔄 Coming from the older version?
 
 Just put the new files in the same folder and double-click **`1 - Back up.bat`**. The tool moves everything by itself, once: `credentials.txt` becomes `Login.txt`, the names in `queue.txt` go to `Who to back up.txt` (and its two yes/no lines to `Options.txt`), the `output` folder is renamed to `Backups`, and the text file in each submission folder is renamed to `post.txt`. Nothing already saved is changed or downloaded again. You can then delete the old `IB-Backup.py`, `IB-Follows.py` and their `.bat` files.
@@ -143,6 +177,26 @@ Just put the new files in the same folder and double-click **`1 - Back up.bat`**
 - **Disk space**: a large account can take many gigabytes. Check your free space before the first big run.
 
 **Please be kind to the site.** Don't set `downloads_at_once` much higher than needed, and don't run several copies at the same time. These backups are meant for personal use. Respect the rights of the authors and don't share their work without permission.
+
+## 📋 Changelog
+
+### 2026-12-09
+- **Backups made with other programs:** files saved with IBDownloader2, gallery-dl or similar are recognised (by name, or by content with the MD5 checksum from Inkbunny) and moved into their submission folders, so they are not downloaded again.
+- **Not found on Inkbunny:** loose files that match no submission go to `0 - Not found on Inkbunny`, with a card in the gallery and a page of their own (with a "Pictures and videos" / "All files" filter). Exact copies of files already saved are removed. If a submission shows up again, its file is moved back.
+- **Renamed artists:** found by themselves, including names that Inkbunny only shows as an "old name match". The folders are joined under the current name and the list is updated, keeping the old name as a note. A line like `OldName > NewName` can be written by hand when needed.
+- **Deleted accounts:** the backup is kept and marked "Account not found on Inkbunny". Folders made by other programs for these artists are tidied and get a gallery too.
+- **Videos and other files:** videos show their first frame and play in the viewer, audio plays there too, and files the browser can't play (Flash, AVI...) show an icon and an "Open file" button. Every file of a submission is part of the viewer.
+- **Galleries:** each artist's avatar is the page icon (a paw on the main page and for artists without one), and the paw icon is now centred.
+
+### 2026-12-01
+- **Easier to use:** numbered `.bat` files, a guide (`0 - START HERE.txt`), plain text files for the login, the list and the options, and uv installed for you on the first run.
+- **One program** in the `app` folder (IB-Backup and IB-Follows together), with a calm progress line and messages that say what to do.
+- **Gallery pages** in the Den colors, with each artist's avatar, the date of the last backup, a search box and a viewer for submissions with several pictures.
+- **Dates from Inkbunny** on the saved files and folders, `post.txt` for the text of every submission, a `Last backup.txt` per artist, and a disk space check before big backups.
+- Older backups are converted by themselves (`credentials.txt`, `queue.txt` and the `output` folder).
+
+### 2026-11-29
+- **Initial release:** back up every submission of the users in a list (text, original files, custom thumbnails and details), add everyone you follow to the list, fast downloads with aria2, and safe to stop and run again.
 
 ## 🙏 Credits
 

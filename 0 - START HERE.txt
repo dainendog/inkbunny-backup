@@ -45,6 +45,12 @@ TIPS
     submissions you already have. You usually don't need to change anything there.
   - If some files fail, just run "1 - Back up.bat" again later. It only retries
     what is missing.
+  - Already backed someone up with another program (IBDownloader2, gallery-dl...)?
+    Put that person's folder inside "Backups", named like their Inkbunny username,
+    and add the name to the list. The files you already have are moved into the
+    right folders instead of being downloaded again.
+    Files that match no post anymore go to "0 - Not found on Inkbunny", and you
+    can still see them in the gallery.
   - Something went wrong? Send the file "Log.txt" to whoever gave you this tool.
     It does not contain your password.
   - The first time, the tool may offer to install a small free program called "uv".
