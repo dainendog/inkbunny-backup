@@ -1,0 +1,43 @@
+IB-BACKUP ON LINUX AND MAC
+==========================
+
+These files do the same as the numbered .bat files in the main folder (those are for
+Windows). Everything else is the same: fill in "Login.txt" and "Who to back up.txt" in the
+main folder, as "0 - START HERE.txt" explains, and your backups go to the "Backups" folder.
+
+  1 - Back up               backs up everyone in "Who to back up.txt"
+  2 - Add everyone I follow  adds the people you follow to that list
+  3 - Open my backups        opens the "Backups" folder
+
+The first time, the tool may offer to install a small free program called "uv". It is
+needed to run the tool. Type Y and press Enter.
+
+
+MAC: use the .command files
+  Double-click "1 - Back up.command". The first time, the Mac may say it can't check the
+  file because it came from the internet: right-click it (or Control-click), choose
+  "Open", and confirm. After that, a double-click is enough.
+
+
+LINUX: use the .sh files
+  Depending on your system, double-clicking "1 - Back up.sh" runs it (some ask you to
+  choose "Run" or "Run in Terminal"), or only opens it as text. If it opens as text, this
+  always works:
+
+    1. Open a terminal in this folder (in most file managers: right-click an empty spot,
+       then "Open in Terminal").
+    2. Type this and press Enter:
+           bash "1 - Back up.sh"
+
+  If double-clicking does nothing at all, the file may have lost its "executable" mark
+  (this can happen when it is copied around). Right-click it, open its Properties, and
+  turn on "Allow executing file as program" (or use the terminal way above).
+
+
+ON A MAC, DOWNLOADS USE THE SIMPLE DOWNLOADER
+  The fast downloader (aria2) that is installed automatically on Windows and Linux is not
+  available for the Mac. The backup works the same, a bit slower with many small files.
+  If Homebrew is installed on your Mac, "1 - Back up.command" offers once to add aria2
+  for you (type Y). If you say no, it doesn't ask again (delete the file
+  "app/.no-aria2-offer" to be asked again). Without Homebrew, nothing changes: the simple
+  downloader is used and nothing is asked.

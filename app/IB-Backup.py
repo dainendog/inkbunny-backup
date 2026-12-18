@@ -1,15 +1,19 @@
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["httpx", "aria2>=0.0.1b0"]
+# dependencies = ["httpx", "aria2>=0.0.1b0; sys_platform != 'darwin'"]
 # ///
 """
 IB-Backup (the program itself)
 
 People using the tool never need to open this file. They fill in the .txt files in the main
-folder and double-click the numbered .bat files, which run this program like this:
+folder and double-click the numbered files (.bat on Windows; .sh or .command in the
+"For Linux and Mac" folder), which run this program like this:
 
-    uv run app/IB-Backup.py backup      <- "1 - Back up.bat"
-    uv run app/IB-Backup.py follows     <- "2 - Add everyone I follow.bat"
+    uv run app/IB-Backup.py backup      <- "1 - Back up"
+    uv run app/IB-Backup.py follows     <- "2 - Add everyone I follow"
+
+On a Mac the aria2 package is not available, so files are downloaded with the simple
+downloader (or with aria2c, if it is installed on the computer, for example with Homebrew).
 
 Advanced use from a terminal (in the main folder):
     uv run app/IB-Backup.py backup some_username     back up just that user, ignoring the list
@@ -106,8 +110,8 @@ It can be you, or anyone else.
   - Upper and lower case don't matter.
   - To skip someone for now without deleting the name, put a # in front of it:
         # someone
-    A name with # in front is also never added back by "2 - Add everyone I follow.bat".
-  - "2 - Add everyone I follow.bat" adds the people you follow to the end of this list.
+    A name with # in front is also never added back by "2 - Add everyone I follow".
+  - "2 - Add everyone I follow" adds the people you follow to the end of this list.
   - Renamed accounts are usually found by themselves. If the tool asks you to, you can
     also write the old and the new name with a > between them, like this:
         OldName > NewName
@@ -395,7 +399,7 @@ def read_login():
     password = data.get("password", "")
     if not user or not password or user.startswith("YOUR_"):
         stop(f'Please open "{path.name}" and write your Inkbunny username and password '
-             f"after the = signs. Then double-click the .bat file again.")
+             f"after the = signs. Then run \"1 - Back up\" again.")
     return user, password
 
 
@@ -1041,7 +1045,8 @@ def find_aria2():
             return [sys.executable, "-m", "aria2c"]
     except Exception:
         pass
-    for cand in (shutil.which("aria2c"), APP_DIR / "aria2c.exe"):
+    for cand in (shutil.which("aria2c"), APP_DIR / "aria2c.exe",
+                 "/opt/homebrew/bin/aria2c", "/usr/local/bin/aria2c"):     # Homebrew on a Mac
         if cand and Path(cand).exists():
             return [str(cand)]
     return None
@@ -1852,8 +1857,8 @@ def action_backup(args):
     read_login()                                          # first step of the guide: the login
     if not users:
         stop(f'There is nobody to back up yet. Open "{WHO_FILE.name}" and write at least one\n'
-             f'Inkbunny username under the line, then double-click "1 - Back up.bat" again.\n'
-             f'(Or double-click "2 - Add everyone I follow.bat" to fill it in for you.)')
+             f'Inkbunny username under the line, then run "1 - Back up" again.\n'
+             f'(Or run "2 - Add everyone I follow" to fill it in for you.)')
     say(f"People to back up: {fmt(len(users))}   "
         f"Files: {'yes' if opts['files'] else 'only texts'}   "
         f"Update what is saved: {'yes' if opts['update'] else 'no'}")
@@ -1941,7 +1946,7 @@ def action_follows(args):
     write_text(WHO_FILE, text)
     say(f'Added {count(len(new), "person", "people")} to "{WHO_FILE.name}".')
     say("Tip: a full backup of many people can use a lot of disk space. Open the list and put a #\n"
-        "in front of anyone you don't want, before you double-click \"1 - Back up.bat\".")
+        "in front of anyone you don't want, before you run \"1 - Back up\".")
     if ask_yes_no("\nOpen the list now?", default=True):
         open_in_explorer(WHO_FILE)
 

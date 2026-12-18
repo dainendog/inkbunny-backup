@@ -2,7 +2,7 @@
 
 **A small tool to save Inkbunny submissions on your computer: the original files, the descriptions, the story texts and the details, one folder per submission, with a gallery page to browse it all.**
 
-It was made for people who never used a terminal: you write the usernames in a text file and double-click a `.bat` file. It runs with [uv](https://docs.astral.sh/uv/), so you don't have to install Python or any library by hand. This is an unofficial tool and it is not affiliated with Inkbunny. It talks to the site through its official API.
+It was made for people who never used a terminal: you write the usernames in a text file and double-click a file. It works on Windows, Linux and Mac. It runs with [uv](https://docs.astral.sh/uv/), so you don't have to install Python or any library by hand. This is an unofficial tool and it is not affiliated with Inkbunny. It talks to the site through its official API.
 
 ## ✨ What it does
 
@@ -26,7 +26,8 @@ It was made for people who never used a terminal: you write the usernames in a t
 - **`Who to back up.txt`**: the usernames to back up, one per line.
 - **`Options.txt`**: download the files or only the texts, look again at what is already saved, and a few advanced settings.
 - **`Login.txt`**: your Inkbunny username and password. Created on the first run.
-- **`app/`**: the program itself (`IB-Backup.py`) and the launcher used by the `.bat` files. You don't need to open it.
+- **`For Linux and Mac/`**: the same three shortcuts for Linux (`.sh`) and Mac (`.command`), with a short `How to use.txt`.
+- **`app/`**: the program itself (`IB-Backup.py`) and the launchers used by the shortcuts (`run.bat`, `run.sh`). You don't need to open it.
 - **`Backups/`**: everything saved, one folder per person. Created automatically.
 - **`Log.txt`**: a record of every run, useful when asking for help. It never contains your password.
 
@@ -52,6 +53,17 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```
 
 **Tip:** you don't need to install Python. `uv` takes care of it.
+
+### On Linux or Mac
+
+Use the files in the **`For Linux and Mac`** folder instead of the `.bat` files (the rest is the same). If **uv** is missing, they offer to install it with the official installer (type `Y`).
+
+- **Mac:** double-click **`1 - Back up.command`**. The first time, the Mac may say it can't check the file because it came from the internet: right-click it, choose **Open**, and confirm.
+- **Linux:** double-click **`1 - Back up.sh`** (some systems ask you to choose **Run** or **Run in Terminal**). If it only opens as text, open a terminal in that folder and type `bash "1 - Back up.sh"`.
+
+To install uv yourself instead: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+**On a Mac, downloads use the simple downloader**, because the aria2 package installed automatically on Windows and Linux isn't available for the Mac. It works the same, a bit slower with many small files. If [Homebrew](https://brew.sh/) is already installed, `1 - Back up.command` offers once to install aria2 with it (type `Y`), and the tool uses it from then on. Homebrew itself is never installed by the tool.
 
 ## 🔑 Setting up your login
 
@@ -179,6 +191,9 @@ Just put the new files in the same folder and double-click **`1 - Back up.bat`**
 **Please be kind to the site.** Don't set `downloads_at_once` much higher than needed, and don't run several copies at the same time. These backups are meant for personal use. Respect the rights of the authors and don't share their work without permission.
 
 ## 📋 Changelog
+
+### 2026-12-18
+- **Linux and Mac:** shortcuts for both in the `For Linux and Mac` folder (`.sh` for Linux, `.command` for Mac), with the same automatic uv installation as on Windows. On a Mac the tool uses the simple downloader, or aria2: when Homebrew is installed, the Mac shortcut offers once to add it.
 
 ### 2026-12-09
 - **Backups made with other programs:** files saved with IBDownloader2, gallery-dl or similar are recognised (by name, or by content with the MD5 checksum from Inkbunny) and moved into their submission folders, so they are not downloaded again.

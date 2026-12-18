@@ -15,6 +15,11 @@ WHAT IT DOES
   - This is an unofficial tool, not made by or affiliated with Inkbunny.
 
 
+USING LINUX OR A MAC?
+  Use the files in the "For Linux and Mac" folder instead of the .bat files below,
+  and read "How to use.txt" there. Everything else on this page is the same.
+
+
 BEFORE THE FIRST USE (only once)
   1. On Inkbunny, turn on "Enable API Access":
          https://inkbunny.net/account.php#misc

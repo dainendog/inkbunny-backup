@@ -1,2 +1,5 @@
 # Windows batch files must keep Windows line breaks (CRLF), or "goto" can fail.
 *.bat -text
+# Linux and Mac scripts must keep Unix line breaks (LF), or they will not run.
+*.sh text eol=lf
+*.command text eol=lf
